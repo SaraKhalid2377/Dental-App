@@ -153,3 +153,26 @@ function login(){var p=$("ph").value.replace(/\D/g,""),c=$("cd").value.trim().to
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 if(VALID.indexOf(localStorage.dentKey)>-1)openApp();
 </script></body></html
+<script>
+function dentDeviceId(){
+  if(!localStorage.dentDevice) localStorage.dentDevice = crypto.randomUUID();
+  return localStorage.dentDevice;
+}
+async function login(){
+  var c = document.getElementById("cd").value.trim().toUpperCase();
+  if(!document.getElementById("nm").value.trim() || !document.getElementById("ph").value.trim() || !c){
+    document.getElementById("msg").textContent = "كمّل الاسم والرقم والكود"; return;
+  }
+  document.getElementById("msg").textContent = "جاري التحقق...";
+  try{
+    var r = await fetch("/api/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c,device_id:dentDeviceId()})});
+    var d = await r.json();
+    if(d.ok){ trial=false; localStorage.dentCode=c; openApp(); }
+    else document.getElementById("msg").textContent = d.error=="used_on_other_device" ? "الكود مستخدم في جهاز تاني" : d.error=="expired" ? "الكود منتهي" : "الكود غلط";
+  }catch(e){ document.getElementById("msg").textContent = "مشكلة اتصال، حاول تاني"; }
+}
+if(localStorage.dentCode){
+  fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:localStorage.dentCode,device_id:dentDeviceId()})})
+  .then(function(r){return r.json()}).then(function(d){ if(d.ok){ trial=false; openApp(); } }).catch(function(){});
+}
+</script>
