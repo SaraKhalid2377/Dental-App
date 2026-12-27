@@ -30,7 +30,6 @@ h1{color:#fff;text-align:center;margin:18px 0 4px}.sub,.foot{color:#eafffb;text-
 <div class="c" id="m" style="display:none"></div>
 <p class="foot">Hello, Dentist!🤍🧚‍♂️</p>
 <script>
-var VALID=["PUT_HASH_HERE"];
 var i=0,sc=0,sub=1,qs=[],ex=[],an=[],time=0,timer=null,trial=false;
 var wrongs=[];try{wrongs=JSON.parse(localStorage.wrongs||"[]")}catch(e){wrongs=[]}
 var stats={};try{stats=JSON.parse(localStorage.stats||"{}")}catch(e){stats={}}
@@ -60,7 +59,6 @@ function wm(){clearInterval(timer);if(!wrongs.length)return $("m").innerHTML="<h
 function delWrong(n){wrongs.splice(n,1);localStorage.wrongs=JSON.stringify(wrongs);wm()}
 function clearWrong(){wrongs=[];localStorage.wrongs="[]";wm()}
 function studyWrong(){qs=sh(wrongs.map(function(w){var op=sh([w.correct,w.your,"None of the above","All of the above"]);return{q:w.q,o:op,a:op.indexOf(w.correct),e:w.e,t:w.t}}));i=sc=0;show()}
-
 var RAW={
 "Endodontics":"Irreversible Pulpitis=Spontaneous night pain, lingering cold, RCT needed^Pain wakes patient from sleep^Pulp cap will fail|Reversible Pulpitis=Short pain to stimulus, remove cause^Pain stops within seconds^Lingering pain means irreversible|Hot Tooth=IAN block fails, add articaine buccal infiltration^Inflamed tissue is acidic^Repeating same IAN alone often fails|MB2=Upper first molar, most missed canal^Located mesial to MB1^Missed MB2 causes persistent lesion|Working Length=0.5-1mm short of apex^Use apex locator plus X-ray^Radiographic apex is not endpoint|Irrigation=NaOCl main, EDTA removes smear layer^Needle loose, never wedged^Wedged needle causes NaOCl accident|Ferrule=1.5-2mm sound tooth^Protects against fracture^Post gives retention not strength|Avulsion=Permanent replant ASAP, milk storage^Flexible splint, tetanus check^Primary tooth never replant|Perforation=Sudden bleeding, seal MTA^Early apex locator reading^Delay worsens prognosis|Cracked Tooth=Pain on release of biting^Transillumination and bite test^X-ray often normal|Obturation=GP and sealer, no voids^Coronal seal essential^Leakage causes failure|Pulp Necrosis=No cold response^May be discoloured^No pain does not mean healthy|Apexification=MTA plug in open apex^Non-vital immature tooth^Regenerative is for vital potential|Internal Resorption=Pink spot, balloon canal^Pulp tissue resorbs dentine^External resorption irregular border|Retreatment=Missed canal or leakage common cause^Remove GP, disinfect again^Surgery if retreatment fails|Apical Surgery=Apicoectomy with retrograde MTA^Persistent lesion after RCT^3mm root end resection|Pulp Vitality Test=Cold test and EPT assess pulp response^Compare with control tooth^False negative in calcified canal|Sinus Tract=Gum boil draining chronic abscess^Trace with GP point on X-ray^Source is non-vital tooth apex|Ledging=Step created in canal wall^Loss of working length^Precurve file and bypass gently|Instrument Separation=Broken file in canal^Affects cleaning beyond fragment^Bypass, remove or surgery|Calcium Hydroxide=Intracanal medicament high pH^Antibacterial between visits^Used in apexification and trauma|MTA=Biocompatible sealing material^Sets in moisture^Used perforation, apexification, pulp cap|Vertical Root Fracture=Pain on biting, narrow deep pocket^J-shaped radiolucency^Extraction usually needed|Endo Perio Lesion=Combined pulp and periodontal disease^Treat endo first then review perio^Prognosis depends periodontal part",
 "Pedodontics":"Early Childhood Caries=Upper incisors, night bottle^Lower incisors protected by tongue^Fluoride and diet advice essential|Primary Pulpotomy=Coronal pulp only, SSC^Bleeding must be controlled^Uncontrolled bleeding means pulpectomy|Primary Pulpectomy=All pulp, resorbable ZOE^Never GP in primary tooth^SSC after treatment|SSC=Best full coverage primary molar^Durable and retentive^Use after pulp therapy|Band and Loop=Unilateral space maintainer^After early primary molar loss^Not for bilateral loss|Distal Shoe=Guides first permanent molar^Before molar eruption^Avoid in immunocompromised child|Fluoride Varnish=Every 3-6 months high risk^Safe in young children^Do not brush immediately after|Frankl Scale=1 negative to 4 definitely positive^Assesses behaviour^1 is definitely negative|LA Child=Lidocaine max 4.4mg/kg^Calculate by weight^Adult dose dangerous in child|Primary Trauma=Never replant primary tooth^Monitor permanent successor^Replanting damages successor|Mesiodens=Midline supernumerary^Delays central eruption^X-ray before removal|Thumb Sucking=Open bite, proclined incisors^Narrow upper arch^Stop habit before orthodontics|Fissure Sealant=Deep pits first permanent molar^Moisture control essential^Resin sealant needs dry field|Tell Show Do=Behaviour management technique^Explain, demonstrate, then do^Reduces child anxiety|Natal Tooth=Present at birth^Remove if loose aspiration risk^Check Riga-Fede ulcer|Cleft Lip Palate=Feeding and speech problems^Multidisciplinary team^Palate repair affects speech|Dental Age=Assessed by eruption and root development^Demirjian method on X-ray^Chronological age may differ|Fluorosis=Excess fluoride during enamel formation^White flecks to brown staining^Mottled enamel|Amelogenesis Imperfecta=Genetic enamel defect all teeth^Thin, pitted or soft enamel^Family history positive|Dentinogenesis Imperfecta=Opalescent teeth, bulbous crowns^Obliterated pulp chambers^Blue-grey discolouration|Supernumerary Tooth=Extra tooth delays eruption^Mesiodens most common^Remove if obstructing eruption|Ectopic Eruption=Tooth erupts wrong position^First molar resorbs primary molar^Early intervention prevents space loss|Nitrous Oxide=Inhalation sedation anxious child^30-50 percent concentration^Contraindicated blocked nose|Child Abuse Signs=Torn frenum, bruises different ages^Inconsistent history^Document and refer safeguarding",
@@ -146,33 +144,23 @@ function es(){if(trial)return $("m").innerHTML="<h3>🔒 للمشتركين</h3>
 function se(){ex=[];S.forEach(function(s,n){ex=ex.concat(makeQ(n,20))});ex=sh(ex).slice(0,50);an=Array(50).fill(-1);i=0;time=1800;clearInterval(timer);timer=setInterval(function(){time--;if($("tmr"))$("tmr").textContent=Math.floor(time/60)+":"+String(time%60).padStart(2,"0");if(time<1)fin()},1000);esh()}
 function esh(){var q=ex[i],h="<h3>Exam "+(i+1)+"/50 - <span id=tmr>"+Math.floor(time/60)+":"+String(time%60).padStart(2,"0")+"</span></h3><p dir=ltr><b>"+q.q+"</b></p>";q.o.forEach(function(o,j){h+="<button class='o "+(an[i]==j?"good":"")+"' onclick='an[i]="+j+";esh()'>"+o+"</button>"});if(i>0)h+="<button onclick='i--;esh()'>Previous</button>";h+=i<49?"<button onclick='i++;esh()'>Next</button>":"<button onclick=fin()>Finish</button>";$("m").innerHTML=h}
 function fin(){clearInterval(timer);sc=0;var w="";ex.forEach(function(q,n){if(an[n]==q.a)sc++;else{w+="<p dir=ltr><b>Explanation:</b> "+q.e+"</p>";saveWrong(q,an[n]>-1?q.o[an[n]]:"No answer")}});var p=sc*2;$("m").innerHTML="<h2>Result "+sc+"/50 - "+p+"%</h2><p style='text-align:center;font-size:19px;line-height:1.8'>"+motivate(p)+"</p><button onclick=wm()>Wrong Answers ❌</button><button onclick=level()>My Level 📊</button>"+(w||"No mistakes 🎉")+"<button onclick=es()>New Exam</button>"}
-function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
 function openApp(){$("gate").style.display="none";$("menu").style.display="block";$("m").style.display="block";qm()}
 function startTrial(){trial=true;sub=1;openApp()}
-function login(){var p=$("ph").value.replace(/\D/g,""),c=$("cd").value.trim().toUpperCase();if(!$("nm").value.trim()||!p||!c)return $("msg").textContent="كمّل الاسم والرقم والكود";sha(c+"|"+p).then(function(k){if(VALID.indexOf(k)>-1){trial=false;localStorage.dentKey=k;openApp()}else $("msg").textContent="الكود غلط أو ما مربوط بالرقم ده"})}
-document.addEventListener("contextmenu",function(e){e.preventDefault()});
-if(VALID.indexOf(localStorage.dentKey)>-1)openApp();
-</script></body></html
-<script>
-function dentDeviceId(){
-  if(!localStorage.dentDevice) localStorage.dentDevice = crypto.randomUUID();
-  return localStorage.dentDevice;
-}
+function dentDeviceId(){if(!localStorage.dentDevice)localStorage.dentDevice=crypto.randomUUID();return localStorage.dentDevice}
 async function login(){
-  var c = document.getElementById("cd").value.trim().toUpperCase();
-  if(!document.getElementById("nm").value.trim() || !document.getElementById("ph").value.trim() || !c){
-    document.getElementById("msg").textContent = "كمّل الاسم والرقم والكود"; return;
-  }
-  document.getElementById("msg").textContent = "جاري التحقق...";
-  try{
-    var r = await fetch("/api/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c,device_id:dentDeviceId()})});
-    var d = await r.json();
-    if(d.ok){ trial=false; localStorage.dentCode=c; openApp(); }
-    else document.getElementById("msg").textContent = d.error=="used_on_other_device" ? "الكود مستخدم في جهاز تاني" : d.error=="expired" ? "الكود منتهي" : "الكود غلط";
-  }catch(e){ document.getElementById("msg").textContent = "مشكلة اتصال، حاول تاني"; }
+ var c=$("cd").value.trim().toUpperCase();
+ if(!$("nm").value.trim()||!$("ph").value.trim()||!c)return $("msg").textContent="كمّل الاسم والرقم والكود";
+ $("msg").textContent="جاري التحقق...";
+ try{
+  var r=await fetch("/api/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c,device_id:dentDeviceId()})});
+  var d=await r.json();
+  if(d.ok){trial=false;localStorage.dentCode=c;openApp()}
+  else $("msg").textContent=d.error=="used_on_other_device"?"الكود مستخدم في جهاز تاني":d.error=="expired"?"الكود منتهي":"الكود غلط";
+ }catch(e){$("msg").textContent="مشكلة اتصال، حاول تاني"}
 }
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
 if(localStorage.dentCode){
-  fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:localStorage.dentCode,device_id:dentDeviceId()})})
-  .then(function(r){return r.json()}).then(function(d){ if(d.ok){ trial=false; openApp(); } }).catch(function(){});
+ fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:localStorage.dentCode,device_id:dentDeviceId()})})
+ .then(function(r){return r.json()}).then(function(d){if(d.ok){trial=false;openApp()}}).catch(function(){});
 }
-</script>
+</script></body></html>
