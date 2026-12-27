@@ -1,1 +1,17 @@
 
+{
+  "name": "dental-app",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dental-codes",
+      "database_id": "f01f3512-5453-479b-bb53-ba1033b84b46"
+    }
+  ]
+}
