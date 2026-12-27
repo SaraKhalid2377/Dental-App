@@ -1,1 +1,44 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توليد أكواد التفعيل</title>
+<style>
+body{font-family:sans-serif;padding:20px;max-width:480px;margin:auto}
+input,button{width:100%;padding:14px;margin:8px 0;font-size:17px;box-sizing:border-box}
+button{background:#0a7ea4;color:#fff;border:0;border-radius:8px}
+#result{font-size:22px;font-weight:bold;text-align:center;padding:16px;direction:ltr}
+</style>
+</head>
+<body>
+<h2>توليد كود تفعيل</h2>
+<input id="secret" type="password" placeholder="كلمة السر">
+<button onclick="generate()">توليد كود جديد</button>
+<div id="result"></div>
+<hr>
+<h3>إلغاء كود</h3>
+<input id="revokeCode" placeholder="الكود المراد إلغاؤه" style="direction:ltr;text-align:left">
+<button onclick="revoke()" style="background:#c0392b">إلغاء الكود</button>
+<script>
+async function generate(){
+  const r = await fetch('/api/admin/generate', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-admin-secret':document.getElementById('secret').value},
+    body:'{}'
+  });
+  const d = await r.json();
+  document.getElementById('result').textContent = d.ok ? d.code : 'كلمة السر غلط';
+}
+async function revoke(){
+  const r = await fetch('/api/admin/revoke', {
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-admin-secret':document.getElementById('secret').value},
+    body:JSON.stringify({code:document.getElementById('revokeCode').value})
+  });
+  const d = await r.json();
+  document.getElementById('result').textContent = d.ok ? 'تم إلغاء الكود' : 'كلمة السر غلط';
+}
+</script>
+</body>
+</html>
